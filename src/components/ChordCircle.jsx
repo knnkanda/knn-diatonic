@@ -1,6 +1,6 @@
 import React from 'react';
 
-const ChordCircle = ({ keyData }) => {
+const ChordCircle = ({ keyData, highlightedChord }) => {
   const { key: tonic, chords } = keyData;
   const size = 500;
   const center = size / 2;
@@ -63,6 +63,7 @@ const ChordCircle = ({ keyData }) => {
         {/* Chord labels */}
         {chordPositions.map((chord, index) => {
           const isTonic = index === 0;
+          const isHighlighted = highlightedChord === chord.roman;
           const labelX = chord.x;
           const labelY = chord.y;
           
@@ -77,9 +78,9 @@ const ChordCircle = ({ keyData }) => {
                 cx={labelX}
                 cy={labelY}
                 r={isTonic ? 45 : 35}
-                fill={isTonic ? '#ec4899' : '#fce7f3'}
-                stroke="#ec4899"
-                strokeWidth={isTonic ? 3 : 2}
+                fill={isHighlighted ? '#fbbf24' : (isTonic ? '#ec4899' : '#fce7f3')}
+                stroke={isHighlighted ? '#f59e0b' : '#ec4899'}
+                strokeWidth={isHighlighted ? 4 : (isTonic ? 3 : 2)}
               />
               
               {/* Chord name */}
